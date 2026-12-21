@@ -785,3 +785,8 @@ html:not(.js) .steps__svg { display: none; }
 .page-faq .faq + p { margin-top: 1.6em; }
 .legal .btn { margin-top: .4em; text-decoration: none; }
 .legal a.btn:not(.legal__back) { color: #fff; text-decoration: none; }
+
+/* Pricing prompt: book the free walk-through call */
+.pricing-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+.pricing-cta__text { flex: 1 1 420px; min-width: 0; }
+.pricing-cta .btn { flex: 0 0 auto; }
