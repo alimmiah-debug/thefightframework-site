@@ -86,19 +86,21 @@
 </head>
 <body>
 
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
-    <a class="brand" href="#top" aria-label="The Fight Framework, back to top">
+    <a class="brand" href="#main" aria-label="The Fight Framework, back to top">
       <img class="brand__logo brand__logo--dark" src="assets/horizontal-reversed-dark.svg" alt="" width="1850" height="244">
       <img class="brand__logo brand__logo--light" src="assets/horizontal-colour-light.svg" alt="" width="1850" height="244">
     </a>
-    <nav class="nav" aria-label="Page sections">
+    <nav class="nav" aria-label="Main">
       <ul class="nav__list">
+        <li><a href="#problem">The problem</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a href="#audit">The audit</a></li>
+        <li><a href="#features">What we build</a></li>
         <li><a href="services/">Services</a></li>
+        <li><a href="#pricing">Get started</a></li>
         <li><a href="faq/">FAQ</a></li>
       </ul>
     </nav>
@@ -110,23 +112,27 @@
   <div class="progress" aria-hidden="true"><i data-progress></i></div>
 </header>
 
-<!-- Mobile drawer: the same three links and button as the header -->
+<!-- Mobile drawer -->
 <div class="drawer" id="drawer" data-drawer hidden>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <ul class="drawer__list">
+      <li><a href="#problem">The problem</a></li>
       <li><a href="#how">How it works</a></li>
-      <li><a href="#audit">The audit</a></li>
-        <li><a href="services/">Services</a></li>
+      <li><a href="#features">What we build</a></li>
+      <li><a href="#who">Who it's for</a></li>
+      <li><a href="services/">Services</a></li>
+      <li><a href="#pricing">Get started</a></li>
       <li><a href="faq/">FAQ</a></li>
     </ul>
     <a class="btn btn--primary btn--block" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
+    <p class="drawer__note">The audit is free, with no obligation to go further.</p>
   </div>
 </div>
 
-<main id="top">
+<main id="main">
 
-  <!-- HERO -->
-  <section class="hero" data-theme="dark" aria-labelledby="hero-title">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" data-theme="dark" aria-labelledby="hero-title">
     <div class="hero__bg" aria-hidden="true">
       <div class="hero__grid-lines" data-parallax="0.12"></div>
       <canvas class="hero__canvas" data-strikes></canvas>
@@ -144,7 +150,11 @@
           <a class="btn btn--primary" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
           <a class="btn btn--ghost" href="#how">See how it works</a>
         </div>
-        <p class="hero__note" data-reveal style="--d:.64s">The audit is free, with no obligation to go further.</p>
+        <ul class="hero__facts" data-reveal style="--d:.64s">
+          <li>The audit is free, with no obligation to go further</li>
+          <li>You approve your messages and copy before anything goes live</li>
+          <li>You close the sales and look after your own clients</li>
+        </ul>
       </div>
       <aside class="report" data-report data-reveal style="--d:.36s" aria-label="What the Free Coach Audit report covers">
         <div class="report__top"><span class="report__title">Free Coach Audit report</span><span class="report__tag">Sample layout</span></div>
@@ -167,30 +177,16 @@
     </div>
   </section>
 
-  <!-- WHO IT'S FOR -->
-  <section class="section section--light" id="who" data-theme="light">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow" data-reveal>Who it's for</span>
-        <h2 data-reveal style="--d:.08s">For coaches who would rather coach than chase leads</h2>
-        <p data-reveal style="--d:.16s">If people show interest but don't always become clients, the gaps are often in the offer, the booking and the follow-up.</p>
-      </div>
-      <div class="grid grid--three">
-        <div class="card" data-reveal><div class="ico">MA</div><h3>Martial arts and striking coaches</h3><p>Boxing, kickboxing, Muay Thai and other striking coaches who teach 1-to-1 or small groups.</p></div>
-        <div class="card" data-reveal style="--d:.1s"><div class="ico">PT</div><h3>Personal trainers</h3><p>PTs who want a clearer offer and a steadier flow of enquiries and booked calls.</p></div>
-        <div class="card" data-reveal style="--d:.2s"><div class="ico">SC</div><h3>Small coaching businesses</h3><p>Small gyms and coaching businesses that want their leads handled in one organised system.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMMON GAPS -->
-  <section class="section section--dark" id="gaps" data-theme="dark">
+  <!-- ============ THE PROBLEM ============ -->
+  <section class="section section--light" id="problem" data-theme="light" aria-labelledby="problem-title">
+    <span id="gaps" class="anchor" aria-hidden="true"></span>
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow" data-reveal>Where leads can leak</span>
-        <h2 data-reveal style="--d:.08s">Four places enquiries slip away</h2>
+        <h2 id="problem-title" data-reveal style="--d:.08s">Four places enquiries slip away</h2>
+        <p data-reveal style="--d:.16s">If people show interest but don't always become clients, the gaps are often in the offer, the booking and the follow-up.</p>
       </div>
-      <div class="grid grid--two gaps">
+      <div class="grid grid--two gaps gaps--light">
         <div class="card gap" data-reveal data-live>
           <svg class="gap__icon gap__icon--dm" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
             <path class="b1" d="M6 8h28a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-6 5v-5H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/>
@@ -227,15 +223,37 @@
           <h3>Little proof or regular content</h3><p>Few testimonials are shown, and there's little regular content to bring in new people.</p>
         </div>
       </div>
+
+      <div class="flows">
+        <div class="flow flow--before" data-reveal>
+          <h3 class="flow__title">Today</h3>
+          <ol class="flow__steps">
+            <li>Someone enquires by DM</li>
+            <li>Agreeing a time takes lots of messages back and forth</li>
+            <li>They say "I'll think about it" or stop replying</li>
+            <li class="is-end">Nobody follows up, and the enquiry goes quiet</li>
+          </ol>
+        </div>
+        <div class="flow flow--after" data-reveal style="--d:.12s">
+          <h3 class="flow__title">With The Fight Framework</h3>
+          <ol class="flow__steps">
+            <li>Someone enquires from Instagram, a DM, a referral, a walk-in or your own ads</li>
+            <li>The enquiry lands in your CRM pipeline and gets a quick reply</li>
+            <li>Automatic follow-up and reminders keep the conversation going</li>
+            <li class="is-end">They pick a time in your booking calendar, and you turn up and close</li>
+          </ol>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS: 3 STEPS -->
-  <section class="section section--light" id="how" data-theme="light">
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section section--white" id="how" data-theme="light" aria-labelledby="how-title">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow" data-reveal>How it works</span>
-        <h2 data-reveal style="--d:.08s">From free audit to a system that runs</h2>
+        <h2 id="how-title" data-reveal style="--d:.08s">From free audit to a system that runs</h2>
+        <p data-reveal style="--d:.16s">We find where your enquiries are slipping away, build the system that fixes it, and keep improving it. You turn up to booked calls and close.</p>
       </div>
 
       <div class="steps" data-steps>
@@ -297,15 +315,48 @@
         </ol>
       </div>
 
-      <div class="addon" data-reveal>
-        <div class="addon__text">
-          <span class="addon__label">Optional add-on</span>
-          <h3>Done-for-you closing</h3>
-          <p>If you’d rather not take the sales calls yourself, we can take your booked sales calls and close them for you. You then just onboard your new client and start coaching.</p>
-        </div>
+      <div class="mid-cta" data-reveal>
+        <p>See where your own enquiries are slipping away.</p>
+        <a class="btn btn--primary" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT WE BUILD (dark bento, like Physio's features) ============ -->
+  <section class="section section--dark" id="features" data-theme="dark" aria-labelledby="features-title">
+    <span id="audit" class="anchor" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>What we build</span>
+        <h2 id="features-title" data-reveal style="--d:.08s">Everything your enquiries need, from first message to booked call.</h2>
+        <p data-reveal style="--d:.16s">Built for you on GoHighLevel, starting with a Free Coach Audit that scores six areas out of 60.</p>
       </div>
 
-      <div class="sys" aria-labelledby="sys-h" data-reveal>
+      <div class="bento">
+        <article class="tile tile--audit tile--a" data-reveal>
+          <div class="tile__split">
+            <div>
+              <span class="tile__kicker">The Free Coach Audit</span>
+              <h3>Six areas, scored out of 60</h3>
+              <p>Each of the six areas scores 0 to 10, based only on what we can see publicly and what you tell us on the call.</p>
+              <p>Your report shows your score, what we found in each area, and the top fixes to make first. It's yours to keep, whatever you decide next.</p>
+              <a class="btn btn--primary" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
+            </div>
+            <div class="score">
+        <ol class="score__list" data-score>
+          <li><span>Lead response</span><span class="pts">0–10</span></li>
+          <li><span>Booking</span><span class="pts">0–10</span></li>
+          <li><span>Follow-up</span><span class="pts">0–10</span></li>
+          <li><span>Offer and packages</span><span class="pts">0–10</span></li>
+          <li><span>Reviews and proof</span><span class="pts">0–10</span></li>
+          <li><span>Online presence</span><span class="pts">0–10</span></li>
+        </ol>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile tile--b tile--sys" data-reveal style="--d:.08s">
+          <div class="sys" aria-labelledby="sys-h" data-reveal>
         <h3 id="sys-h">What happens to an enquiry once the system is running</h3>
         <ol class="sys__flow" data-flow>
           <li><strong>Someone enquires</strong>From Instagram, a DM, a referral, a walk-in or your own ads.</li>
@@ -316,107 +367,149 @@
         </ol>
         <p class="sys__note">Diagram of the setup. It shows the steps, not results.</p>
       </div>
+        </article>
 
-      <div class="mid-cta" data-reveal>
-        <p>See where your own enquiries are slipping away.</p>
-        <a class="btn btn--primary" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
+        <article class="tile tile--c" data-reveal>
+          <h3>Lead capture</h3>
+          <p>Enquiries from Instagram, DMs, referrals, walk-ins, forms or your own ads land in one place instead of being spread across apps.</p>
+        </article>
+        <article class="tile tile--d" data-reveal style="--d:.06s">
+          <h3>Instant replies</h3>
+          <p>New enquiries get a quick reply, even when you're on the mats teaching.</p>
+        </article>
+        <article class="tile tile--e" data-reveal style="--d:.12s">
+          <h3>Booking a free trial class</h3>
+          <p>A booking calendar lets people pick a time themselves, linked to your Google Calendar, with fewer messages back and forth.</p>
+        </article>
+        <article class="tile tile--g" data-reveal>
+          <h3>Follow-ups</h3>
+          <p>Automatic follow-up and reminders for people who say "I'll think about it" or don't reply.</p>
+        </article>
+        <article class="tile tile--h" data-reveal style="--d:.06s">
+          <h3>Pipeline</h3>
+          <p>A CRM pipeline so you can see every lead and where they are, from first enquiry to booked.</p>
+        </article>
+
+        <article class="tile tile--f tile--pkg" id="packages" data-reveal style="--d:.08s">
+          <div class="tile__split tile__split--pkg">
+            <div>
+              <span class="tile__kicker">Your offer</span>
+              <h3>Packages that give clients more than sessions</h3>
+              <p>Many coaches charge per session. We help you shape a package offer, and you set your own prices.</p>
+            </div>
+            <div class="pkg-list">
+        <div class="pkg-item" data-reveal><h3>8 or 12 week plans</h3><p>Clear plans at 1, 2 or 3 sessions a week, paid upfront.</p></div>
+        <div class="pkg-item" data-reveal style="--d:.1s"><h3>Support you deliver</h3><ul class="ticks"><li>WhatsApp support between sessions</li><li>Weekly check-ins</li><li>Progress tracking</li><li>Weekly progress reports</li></ul></div>
+        <div class="pkg-item" data-reveal style="--d:.2s"><h3>A page that sells it</h3><p>We build a sales page for your packages with clear prices and what's included, then send booked calls to your calendar.</p></div>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- AUDIT SCORE -->
-  <section class="section section--dark" id="audit" data-theme="dark">
+  <!-- ============ WHO IT'S FOR ============ -->
+  <section class="section section--light" id="who" data-theme="light" aria-labelledby="who-title">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow" data-reveal>The Free Coach Audit</span>
-        <h2 data-reveal style="--d:.08s">Six areas, scored out of 60</h2>
-        <p data-reveal style="--d:.16s">Each of the six areas scores 0 to 10, based only on what we can see publicly and what you tell us on the call.</p>
+        <span class="eyebrow" data-reveal>Who it's for</span>
+        <h2 id="who-title" data-reveal style="--d:.08s">For coaches who would rather coach than chase leads</h2>
       </div>
-      <div class="score">
-        <ol class="score__list" data-score>
-          <li><span>Lead response</span><span class="pts">0–10</span></li>
-          <li><span>Booking</span><span class="pts">0–10</span></li>
-          <li><span>Follow-up</span><span class="pts">0–10</span></li>
-          <li><span>Offer and packages</span><span class="pts">0–10</span></li>
-          <li><span>Reviews and proof</span><span class="pts">0–10</span></li>
-          <li><span>Online presence</span><span class="pts">0–10</span></li>
-        </ol>
-        <div class="score__total" data-reveal style="--d:.12s">
-          <div class="big"><small>Your score</small><br>/ 60</div>
-          <p>Your report shows your score, what we found in each area, and the top fixes to make first. It's yours to keep, whatever you decide next.</p>
-          <a class="btn btn--primary" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
+      <div class="grid grid--three who-cards">
+        <div class="card" data-reveal><div class="ico">MA</div><h3>Martial arts and striking coaches</h3><p>Boxing, kickboxing, Muay Thai and other striking coaches who teach 1-to-1 or small groups.</p></div>
+        <div class="card" data-reveal style="--d:.1s"><div class="ico">PT</div><h3>Personal trainers</h3><p>PTs who want a clearer offer and a steadier flow of enquiries and booked calls.</p></div>
+        <div class="card" data-reveal style="--d:.2s"><div class="ico">SC</div><h3>Small coaching businesses</h3><p>Small gyms and coaching businesses that want their leads handled in one organised system.</p></div>
+      </div>
+
+      <div class="roles" id="roles">
+        <div class="roles__head" data-reveal>
+          <span class="eyebrow">Who does what</span>
+          <h3>We handle the system. You close and coach.</h3>
         </div>
+        <div class="split fit">
+        <div class="card split__col split__col--yes fit__col fit__col--yes" data-reveal><h3>We do</h3><ul class="ticks"><li>Help you design your coaching packages</li><li>Build the sales page, booking calendar and CRM pipeline</li><li>Set up automated replies, follow-up and reminders</li><li>Build the lead generation</li><li>Send your monthly lead report</li></ul></div>
+        <div class="card split__col fit__col" data-reveal style="--d:.12s"><h3>You do</h3><ul class="ticks"><li>Turn up to booked calls and close</li><li>Coach your clients</li><li>Run your own client check-ins, progress tracking and reports</li><li>Approve your messages and copy before anything goes live</li></ul></div>
       </div>
-    </div>
-  </section>
+      </div>
 
-  <!-- PACKAGE MODEL -->
-  <section class="section section--light" id="packages" data-theme="light">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow" data-reveal>Your offer</span>
-        <h2 data-reveal style="--d:.08s">Packages that give clients more than sessions</h2>
-        <p data-reveal style="--d:.16s">Many coaches charge per session. We help you shape a package offer, and you set your own prices.</p>
-      </div>
-      <div class="grid grid--three pkg">
-        <div class="card" data-reveal><h3>8 or 12 week plans</h3><p>Clear plans at 1, 2 or 3 sessions a week, paid upfront.</p></div>
-        <div class="card" data-reveal style="--d:.1s"><h3>Support you deliver</h3><ul class="ticks"><li>WhatsApp support between sessions</li><li>Weekly check-ins</li><li>Progress tracking</li><li>Weekly progress reports</li></ul></div>
-        <div class="card" data-reveal style="--d:.2s"><h3>A page that sells it</h3><p>We build a sales page for your packages with clear prices and what's included, then send booked calls to your calendar.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHO DOES WHAT -->
-  <section class="section section--dark" id="roles" data-theme="dark">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow" data-reveal>Who does what</span>
-        <h2 data-reveal style="--d:.08s">We handle the system. You close and coach.</h2>
-      </div>
-      <div class="split">
-        <div class="card split__col split__col--yes" data-reveal><h3>We do</h3><ul class="ticks"><li>Help you design your coaching packages</li><li>Build the sales page, booking calendar and CRM pipeline</li><li>Set up automated replies, follow-up and reminders</li><li>Build the lead generation</li><li>Send your monthly lead report</li></ul></div>
-        <div class="card split__col" data-reveal style="--d:.12s"><h3>You do</h3><ul class="ticks"><li>Turn up to booked calls and close</li><li>Coach your clients</li><li>Run your own client check-ins, progress tracking and reports</li><li>Approve your messages and copy before anything goes live</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING: BOOK A WALK-THROUGH -->
-  <section class="section section--light section--tight" id="pricing" data-theme="light">
-    <div class="wrap">
-      <div class="founding pricing-cta" data-reveal>
-        <div class="pricing-cta__text">
-          <span class="eyebrow">Pricing</span>
-          <h2>Tailored to your gym</h2>
-          <p>Pricing is tailored to your gym and gone through on your free walk-through call.</p>
+      <div class="about-card" id="about">
+        <div class="about-card__head" data-reveal>
+          <span class="eyebrow">Who's behind this</span>
+          <h3>Built by a coach, for coaches</h3>
         </div>
-        <a class="btn btn--primary btn--lg" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHO'S BEHIND THIS -->
-  <section class="section section--dark" id="about" data-theme="dark">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow" data-reveal>Who's behind this</span>
-        <h2 data-reveal style="--d:.08s">Built by a coach, for coaches</h2>
-      </div>
-      <div class="behind">
+        <div class="behind">
         <div class="avatar" aria-hidden="true" data-reveal>AM</div>
         <div class="behind__text">
           <p data-reveal style="--d:.08s">Hi, I'm Alim. I'm a striking coach myself, so I know what it's like to get enquiries, reply to DMs between sessions and try to turn interest into clients.</p>
           <p data-reveal style="--d:.16s">My own coaching business, AM Striking Coaching, is the first business being run on this system. When I audited it, I found real gaps: no booking link, no follow-up system, no testimonials and very little regular content. I'm now fixing those, and that's the same process I use in the Free Coach Audit for other coaches.</p>
         </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING: BOOK A WALK-THROUGH ============ -->
+  <section class="section section--white" id="pricing" data-theme="light" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Pricing</span>
+        <h2 id="pricing-title" data-reveal style="--d:.08s">Tailored to your gym</h2>
+        <p data-reveal style="--d:.16s">Pricing is tailored to your gym and gone through on your free walk-through call.</p>
+      </div>
+      <div class="pricing">
+        <article class="plan plan--main" data-reveal>
+          <h3>Start with the Free Coach Audit</h3>
+          <p>A short call and a one-page report on your offer and pricing, how you get enquiries and where your leads leak. You'll receive a written agreement before any work starts, setting out what's included and the terms.</p>
+          <ul class="pills">
+            <li>Free Coach Audit</li>
+            <li>Written agreement before any work starts</li>
+          </ul>
+          <div class="plan__cols">
+            <div>
+              <h4>Done-for-you setup</h4>
+              <ul class="ticks">
+                <li>A Package Builder session, to design your coaching packages</li>
+                <li>A package sales page</li>
+                <li>A booking calendar linked to your Google Calendar</li>
+                <li>A CRM pipeline, so every lead is in one place</li>
+                <li>Automated follow-up and reminders</li>
+                <li>Lead generation: a lead magnet and/or outreach</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Monthly management</h4>
+              <ul class="ticks">
+                <li>Keeping the system running, tweaking messages and fixing any issues</li>
+                <li>Looking after your pipeline and automations</li>
+                <li>A monthly lead report on our work: leads, booked calls and shows</li>
+              </ul>
+            </div>
+          </div>
+          <a class="btn btn--primary" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free walk-through call</a>
+        </article>
+        <article class="plan plan--addon" data-reveal style="--d:.12s">
+          <span class="addon__label">Optional add-on</span>
+          <h3>Done-for-you closing</h3>
+          <p>If you’d rather not take the sales calls yourself, we can take your booked sales calls and close them for you. You then just onboard your new client and start coaching.</p>
+          <div class="pilot-how">
+            <h4>Good to know</h4>
+            <ul class="ticks">
+              <li><b>No pressure on anyone</b><span>We only offer your agreed packages.</span></li>
+              <li><b>Recorded only with agreement</b><span>Sales calls are recorded for quality and training, only if the person agrees.</span></li>
+            </ul>
+          </div>
+          <a class="btn btn--outline" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Ask about it on your free audit</a>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section section--light" id="faq" data-theme="light">
+  <section class="section section--light" id="faq" aria-labelledby="faq-title" data-theme="light">
     <div class="wrap faq-layout">
       <div class="sec-head">
         <span class="eyebrow" data-reveal>FAQ</span>
-        <h2 data-reveal style="--d:.08s">Common questions</h2>
+        <h2 id="faq-title" data-reveal style="--d:.08s">Common questions</h2>
         <p data-reveal style="--d:.16s">Anything not answered here can go on your free audit call.</p>
       </div>
       <div class="faq" data-faq>
@@ -428,38 +521,85 @@
         <details data-reveal style="--d:.25s"><summary><span>Where do the enquiries come from?</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body"><p>The system works with the enquiries you already get, whether they come from Instagram, DMs, referrals, walk-ins or your own ads. It captures each one, follows up and books the free trial, so fewer enquiries go quiet. Lead generation, such as a lead magnet or outreach, can also be added depending on your setup.</p></div></details>
         <details data-reveal style="--d:.3s"><summary><span>Do you run my client check-ins or reports?</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body"><p>No. Your client check-ins, progress tracking and client reports stay with you. Our monthly lead report is about our own work: leads, booked calls and shows.</p></div></details>
         <details data-reveal style="--d:.35s"><summary><span>Will I get more clients?</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body"><p>No one can honestly promise a number of clients or a certain income, because results depend on many things, including your offer and how calls are closed. What we do is find the gaps, build the system and keep improving it.</p></div></details>
+        <p class="faq__more"><a href="faq/">Read all frequently asked questions</a></p>
       </div>
     </div>
   </section>
 
-  <!-- BOOKING -->
-  <section class="section section--book" id="book" data-theme="dark">
+  <!-- ============ BOOKING ============ -->
+  <section class="section section--book" id="book" data-theme="dark" aria-labelledby="book-title">
     <div class="book__bg" aria-hidden="true" data-parallax="-0.08"></div>
     <div class="wrap book">
-      <span class="eyebrow" data-reveal>Get started</span>
-      <h2 data-reveal style="--d:.08s">Book your free audit</h2>
-      <p data-reveal style="--d:.16s">Pick a time for a short call. We'll look at your offer, pricing, how you get enquiries and where your leads leak, and send you a one-page report scored out of 60.</p>
-      <div data-reveal style="--d:.24s"><a class="btn btn--primary btn--lg" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a></div>
+      <div class="book__copy">
+        <span class="eyebrow" data-reveal>Get started</span>
+        <h2 id="book-title" data-reveal style="--d:.08s">Book your free audit</h2>
+        <p data-reveal style="--d:.16s">Pick a time for a short call. We'll look at your offer, pricing, how you get enquiries and where your leads leak, and send you a one-page report scored out of 60.</p>
+        <ul class="ticks ticks--dark" data-reveal style="--d:.22s">
+          <li>The audit is free, with no obligation to go further</li>
+          <li>A one-page report that's yours to keep, whatever you decide next</li>
+          <li>Pricing is gone through on your free walk-through call</li>
+        </ul>
+      </div>
+      <div class="book__card" data-reveal style="--d:.2s">
+        <span class="book__card-kicker">Free Coach Audit</span>
+        <h3>Pick a time that suits you</h3>
+        <p>Choose a slot in the booking calendar. We'll go through your audit on the call and send you your one-page report afterwards.</p>
+        <ol class="book__areas" aria-label="The six areas the audit covers">
+          <li>Lead response</li>
+          <li>Booking</li>
+          <li>Follow-up</li>
+          <li>Offer and packages</li>
+          <li>Reviews and proof</li>
+          <li>Online presence</li>
+        </ol>
+        <a class="btn btn--primary btn--lg btn--block" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="footer" data-theme="dark">
-  <div class="wrap footer__inner">
-    <img class="footer__logo" src="assets/horizontal-reversed-dark.svg" alt="The Fight Framework" width="1850" height="244">
-    <div class="footer__text">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img class="footer__logo" src="assets/horizontal-reversed-dark.svg" alt="The Fight Framework" width="1850" height="244">
       <p class="footer__support">Built for the next level.</p>
       <p><strong>The Fight Framework</strong> · Helping UK coaches get more paying clients</p>
-      <div class="footer__company">
-        <p class="footer__legal">The Fight Framework is a trading name of The Elevate Framework Ltd, company no. 16634888. Registered in England and Wales.</p>
-        <p>Registered office: 82A James Carter Road, Mildenhall, Suffolk, IP28 7DE.</p>
-        <p>ICO registration number: ZC237228</p>
-        <p>Email: <a href="mailto:alim.miah@thefightframework.co.uk">alim.miah@thefightframework.co.uk</a></p>
-        <p class="footer__links"><a href="services/">Services</a><span aria-hidden="true"> · </span><a href="faq/">FAQ</a><span aria-hidden="true"> · </span><a href="privacy.html">Privacy Policy</a><span aria-hidden="true"> · </span><a href="cookies.html">Cookie Notice</a><span aria-hidden="true"> · </span><a href="terms.html">Terms of Use</a></p>
-        <p>© 2026 The Elevate Framework Ltd. All rights reserved.</p>
-      </div>
+      <p class="footer__email">Email: <a href="mailto:alim.miah@thefightframework.co.uk">alim.miah@thefightframework.co.uk</a></p>
     </div>
+    <nav class="footer__links" aria-label="Explore">
+      <h2 class="footer__h">Explore</h2>
+      <ul>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">What we build</a></li>
+        <li><a href="#who">Who it's for</a></li>
+        <li><a href="services/">Services</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__links" aria-label="More">
+      <h2 class="footer__h">More</h2>
+      <ul>
+        <li><a href="#audit">The Free Coach Audit</a></li>
+        <li><a href="#pricing">Get started</a></li>
+        <li><a href="faq/">FAQ</a></li>
+        <li><a href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__links" aria-label="Legal">
+      <h2 class="footer__h">Legal</h2>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Notice</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer__company">
+    <p class="footer__legal">The Fight Framework is a trading name of The Elevate Framework Ltd, company no. 16634888. Registered in England and Wales.</p>
+    <p>Registered office: 82A James Carter Road, Mildenhall, Suffolk, IP28 7DE.</p>
+    <p>ICO registration number: ZC237228</p>
+    <p>© 2026 The Elevate Framework Ltd. All rights reserved.</p>
   </div>
 </footer>
 
