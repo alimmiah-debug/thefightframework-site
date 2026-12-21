@@ -448,6 +448,69 @@
     </div>
   </section>
 
+  <!-- ============ WHAT YOU COULD BE LOSING (calculator) ============ -->
+  <section class="section section--dark calc" id="calculator" data-theme="dark" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Your numbers</span>
+        <h2 id="calc-title" data-reveal style="--d:.08s">What you could be losing</h2>
+        <p data-reveal style="--d:.16s">Enter your own numbers to estimate the membership revenue linked to the calls or enquiries you miss in a month. The figures stay in your browser: nothing is saved or sent anywhere.</p>
+      </div>
+      <div class="calc__grid">
+        <form class="calc__form" id="calc-form" novalidate data-reveal>
+          <p class="calc__hint" id="calc-hint">The fields start empty, so type your own figures. Any grey numbers shown in the fields are examples of the format only.</p>
+          <div class="calc__field">
+            <label for="calc-missed">Missed calls or enquiries a month</label>
+            <input type="number" id="calc-missed" name="missed" min="0" step="1" inputmode="decimal" placeholder="e.g. 10" aria-describedby="calc-hint calc-error">
+          </div>
+          <div class="calc__field">
+            <label for="calc-join">Percentage who would normally join (%)</label>
+            <input type="number" id="calc-join" name="join" min="0" max="100" step="1" inputmode="decimal" placeholder="e.g. 30" aria-describedby="calc-hint calc-error">
+          </div>
+          <div class="calc__field">
+            <label for="calc-price">Monthly membership price (£)</label>
+            <input type="number" id="calc-price" name="price" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 50" aria-describedby="calc-hint calc-error">
+          </div>
+          <div class="calc__field">
+            <label for="calc-months">Average months a member stays <span class="calc__optional">(optional)</span></label>
+            <input type="number" id="calc-months" name="months" min="0" step="1" inputmode="decimal" placeholder="e.g. 6" aria-describedby="calc-hint calc-error">
+          </div>
+          <p class="calc__error" id="calc-error" role="alert" hidden></p>
+          <noscript><p class="calc__error">This calculator needs JavaScript to work in your browser.</p></noscript>
+        </form>
+        <div class="calc__results" data-reveal style="--d:.1s">
+          <p class="calc__status" id="calc-status" aria-live="polite">Enter your numbers to see an estimate.</p>
+          <dl class="calc__out">
+            <div class="calc__row">
+              <dt>Estimated lost revenue a month</dt>
+              <dd id="calc-month">&ndash;</dd>
+            </div>
+            <div class="calc__row">
+              <dt>Estimated lost revenue a year</dt>
+              <dd id="calc-year">&ndash;</dd>
+            </div>
+            <div class="calc__row calc__row--life" id="calc-life-row" hidden>
+              <dt>Estimated lifetime value lost from one month's missed enquiries</dt>
+              <dd id="calc-life">&ndash;</dd>
+            </div>
+          </dl>
+          <div class="calc__formula">
+            <h3>How it's worked out</h3>
+            <ul>
+              <li>A month: missed calls or enquiries &times; the percentage who would normally join &times; the monthly membership price.</li>
+              <li>A year: the monthly estimate &times; 12.</li>
+              <li>Lifetime value (only if you enter months stayed): the monthly estimate &times; the average months a member stays.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="calc__foot" data-reveal>
+        <p class="calc__disclaimer"><strong>Estimate based only on the numbers you enter.</strong> It is not a guarantee or prediction of results. Your actual figures will depend on your own business.</p>
+        <a class="btn btn--primary btn--lg" href="https://api.leadconnectorhq.com/widget/booking/8R0sGlneceXj2xoIpHGw">Book your free audit</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PRICING: BOOK A WALK-THROUGH ============ -->
   <section class="section section--white" id="pricing" data-theme="light" aria-labelledby="pricing-title">
     <div class="wrap">
@@ -609,6 +672,7 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
+<script src="calculator.js" defer></script>
 <script src="motion.js" defer></script>
 </body>
 </html>
