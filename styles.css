@@ -776,3 +776,12 @@ html:not(.js) .steps__svg { display: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .site-header, .drawer, .hero__canvas, .mobile-cta { display: none !important; }
 }
+
+/* Services and FAQ pages */
+.legal ol.page-steps { list-style: decimal; padding-left: 1.4em; margin-top: .85em; }
+.legal ol.page-steps li::marker { color: var(--orange-text); font-weight: 600; }
+.legal ol.page-steps li + li { margin-top: .45em; }
+.page-faq .faq { margin-top: 28px; }
+.page-faq .faq + p { margin-top: 1.6em; }
+.legal .btn { margin-top: .4em; text-decoration: none; }
+.legal a.btn:not(.legal__back) { color: #fff; text-decoration: none; }
