@@ -359,6 +359,7 @@ html:not(.js) .menu-btn { display: none; }
 .report__areas li::before { counter-increment: r; content: "0" counter(r); font-family: var(--f-mono); font-size: .6875rem; color: var(--orange); }
 .report__areas li:hover { background: rgba(245, 241, 234, .035); }
 .report .dots { display: flex; gap: 6px; }
+.report .dots:not(:has(i)) { font-family: var(--f-mono); font-size: .6875rem; color: var(--muted-dark); white-space: nowrap; }
 .report .dots i { display: block; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #5A5752; transition: border-color .6s ease; }
 .report__sweep {
   position: absolute; left: 0; right: 0; top: 0; height: 44px; z-index: 0; border-radius: 10px; opacity: 0; pointer-events: none;
