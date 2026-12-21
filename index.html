@@ -454,11 +454,11 @@
       <div class="sec-head">
         <span class="eyebrow" data-reveal>Your numbers</span>
         <h2 id="calc-title" data-reveal style="--d:.08s">What you could be losing</h2>
-        <p data-reveal style="--d:.16s">Enter your own numbers to estimate the membership revenue linked to the calls or enquiries you miss in a month. The figures stay in your browser: nothing is saved or sent anywhere.</p>
+        <p data-reveal style="--d:.16s">Enter your own numbers to estimate the session income linked to the calls or enquiries you miss in a month, and see what it could look like if you sold packages. The figures stay in your browser: nothing is saved or sent anywhere.</p>
       </div>
       <div class="calc__grid">
         <form class="calc__form" id="calc-form" novalidate data-reveal>
-          <p class="calc__hint" id="calc-hint">The fields start empty, so type your own figures. Any grey numbers shown in the fields are examples of the format only.</p>
+          <p class="calc__hint" id="calc-hint">The first three fields start empty, so type your own figures. Any grey numbers shown in them are examples of the format only. Sessions per client per week starts at 2; change it to match your own sessions.</p>
           <div class="calc__field">
             <label for="calc-missed">Missed calls or enquiries a month</label>
             <input type="number" id="calc-missed" name="missed" min="0" step="1" inputmode="decimal" placeholder="e.g. 10" aria-describedby="calc-hint calc-error">
@@ -468,38 +468,60 @@
             <input type="number" id="calc-join" name="join" min="0" max="100" step="1" inputmode="decimal" placeholder="e.g. 30" aria-describedby="calc-hint calc-error">
           </div>
           <div class="calc__field">
-            <label for="calc-price">Monthly membership price (£)</label>
-            <input type="number" id="calc-price" name="price" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 50" aria-describedby="calc-hint calc-error">
+            <label for="calc-price">Price per session (£)</label>
+            <input type="number" id="calc-price" name="price" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 30" aria-describedby="calc-hint calc-error">
           </div>
           <div class="calc__field">
-            <label for="calc-months">Average months a member stays <span class="calc__optional">(optional)</span></label>
-            <input type="number" id="calc-months" name="months" min="0" step="1" inputmode="decimal" placeholder="e.g. 6" aria-describedby="calc-hint calc-error">
+            <label for="calc-weekly">Sessions per client per week</label>
+            <input type="number" id="calc-weekly" name="weekly" min="0" step="0.5" inputmode="decimal" value="2" aria-describedby="calc-hint calc-error">
           </div>
           <p class="calc__error" id="calc-error" role="alert" hidden></p>
           <noscript><p class="calc__error">This calculator needs JavaScript to work in your browser.</p></noscript>
         </form>
         <div class="calc__results" data-reveal style="--d:.1s">
           <p class="calc__status" id="calc-status" aria-live="polite">Enter your numbers to see an estimate.</p>
-          <dl class="calc__out">
-            <div class="calc__row">
-              <dt>Estimated lost revenue a month</dt>
-              <dd id="calc-month">&ndash;</dd>
+          <div class="calc__view">
+            <h3 class="calc__view-title">Pay as you go</h3>
+            <dl class="calc__out">
+              <div class="calc__row">
+                <dt>Estimated lost income a month</dt>
+                <dd id="calc-month">&ndash;</dd>
+              </div>
+              <div class="calc__row">
+                <dt>Estimated lost income a year</dt>
+                <dd id="calc-year">&ndash;</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="calc__view calc__view--pkg">
+            <div class="calc__pkg-head">
+              <h3 class="calc__view-title">If you sold packages</h3>
+              <fieldset class="calc__weeks">
+                <legend>Package length</legend>
+                <label><input type="radio" name="calc-weeks" value="8"><span>8 weeks</span></label>
+                <label><input type="radio" name="calc-weeks" value="12" checked><span>12 weeks</span></label>
+              </fieldset>
             </div>
-            <div class="calc__row">
-              <dt>Estimated lost revenue a year</dt>
-              <dd id="calc-year">&ndash;</dd>
-            </div>
-            <div class="calc__row calc__row--life" id="calc-life-row" hidden>
-              <dt>Estimated lifetime value lost from one month's missed enquiries</dt>
-              <dd id="calc-life">&ndash;</dd>
-            </div>
-          </dl>
+            <p class="calc__pkg-intro">Here's what it would look like if each missed client bought one package at your price per session, with no discount.</p>
+            <dl class="calc__out">
+              <div class="calc__row">
+                <dt>Value of one <span id="calc-weeks-label">12</span>-week package</dt>
+                <dd id="calc-pkg">&ndash;</dd>
+              </div>
+              <div class="calc__row">
+                <dt>Value of the missed clients as packages, paid upfront per month of missed enquiries</dt>
+                <dd id="calc-pkgs">&ndash;</dd>
+              </div>
+            </dl>
+          </div>
           <div class="calc__formula">
             <h3>How it's worked out</h3>
             <ul>
-              <li>A month: missed calls or enquiries &times; the percentage who would normally join &times; the monthly membership price.</li>
-              <li>A year: the monthly estimate &times; 12.</li>
-              <li>Lifetime value (only if you enter months stayed): the monthly estimate &times; the average months a member stays.</li>
+              <li>Clients missed a month: missed calls or enquiries &times; the percentage who would normally join.</li>
+              <li>Pay as you go, a month: clients missed a month &times; price per session &times; sessions per client per week &times; 4.33 (the average number of weeks in a month).</li>
+              <li>Pay as you go, a year: the monthly estimate &times; 12.</li>
+              <li>One package: price per session &times; sessions per client per week &times; the number of weeks in the package.</li>
+              <li>Missed clients as packages: clients missed a month &times; the value of one package.</li>
             </ul>
           </div>
         </div>

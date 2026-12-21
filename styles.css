@@ -1056,3 +1056,20 @@ html:not(.js) .steps__list::before { content: ""; position: absolute; left: 19px
 .calc__foot { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
 .calc__disclaimer { color: var(--muted-dark); font-size: .9375rem; line-height: 1.6; max-width: 40rem; }
 .calc__disclaimer strong { color: var(--on-dark); }
+
+/* ---------- Calculator v2: per session and packages ---------- */
+.calc__view + .calc__view { margin-top: 18px; }
+.calc__view-title { font-size: 1.35rem; margin-bottom: 10px; }
+.calc__view--pkg { margin-top: 18px; padding: 18px 16px; border-radius: 16px; border: 1px solid rgba(201,162,74,.45); background: rgba(201,162,74,.06); }
+.calc__view--pkg .calc__view-title { color: var(--gold); margin-bottom: 0; }
+.calc__pkg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 10px; }
+.calc__weeks { display: inline-flex; gap: 4px; margin: 0; padding: 4px; border: 1px solid var(--line-dark-2); border-radius: 999px; background: var(--ink); min-width: 0; }
+.calc__weeks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.calc__weeks label { position: relative; cursor: pointer; }
+.calc__weeks input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.calc__weeks span { display: inline-block; padding: 7px 14px; border-radius: 999px; font: 600 .875rem/1.2 var(--f-body); color: var(--muted-dark); }
+.calc__weeks input:checked + span { background: var(--gold); color: var(--ink); }
+.calc__weeks input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.calc__pkg-intro { color: var(--muted-dark); font-size: .9375rem; line-height: 1.55; margin-bottom: 12px; }
+.calc__view--pkg .calc__row { border-color: rgba(201,162,74,.25); }
+.calc__view--pkg .calc__row dd, .calc__view--pkg .calc__row:first-child dd { color: var(--gold); }
