@@ -1,5 +1,5 @@
 /* =========================================================
-   The Fight Framework â€” motion.js
+   The Fight Framework — motion.js
    Vanilla JS. Uses GSAP ScrollTrigger and Lenis (local copies) when they load,
    and falls back to plain scroll maths and native scrolling when they don't.
    All content is visible without this file. No audio, no video.
@@ -9,7 +9,9 @@
 
   var doc = document.documentElement;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var finePointer = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
   var hasST = !!(window.gsap && window.ScrollTrigger);
+  var mm = hasST && typeof window.gsap.matchMedia === 'function' ? window.gsap.matchMedia() : null;
   var lenis = null;
 
   // ---- Motion gate ---------------------------------------------------------
@@ -23,8 +25,8 @@
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function safe(name, fn) { try { fn(); } catch (e) { if (window.console) console.warn('[motion] ' + name + ' skipped:', e); } }
 
-  // ---- Smooth scroll (Lenis) ----------------------------------------------
-  if (!reduce && typeof window.Lenis === 'function') {
+  // ---- Smooth scroll (Lenis — fine-pointer desktop only to keep mobile main-thread lean) ----
+  if (!reduce && finePointer && typeof window.Lenis === 'function') {
     try {
       lenis = new window.Lenis({
         duration: 1.15,
@@ -48,7 +50,18 @@
   function scrub(el, a, b, cb) {
     if (!el) return;
     if (reduce) { cb(1); return; }
-    if (hasST) {
+    if (hasST && mm) {
+      mm.add('(prefers-reduced-motion: no-preference)', function () {
+        var st = window.ScrollTrigger.create({
+          trigger: el,
+          start: 'top ' + (a * 100) + '%',
+          end: 'bottom ' + (b * 100) + '%',
+          onUpdate: function (s) { cb(s.progress); },
+          onRefresh: function (s) { cb(s.progress); }
+        });
+        return function () { st.kill(); cb(1); };
+      });
+    } else if (hasST) {
       window.ScrollTrigger.create({
         trigger: el,
         start: 'top ' + (a * 100) + '%',
@@ -350,13 +363,15 @@
 
     resize();
     window.addEventListener('resize', resize);
-    if (reduce) return;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        visible = e[0].isIntersecting;
-        if (visible && !document.hidden) start(); else stop();
-      }).observe(hero);
-    } else { start(); }
+    if (reduce || !finePointer) return;
+    setTimeout(function () {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) {
+          visible = e[0].isIntersecting;
+          if (visible && !document.hidden) start(); else stop();
+        }).observe(hero);
+      } else { start(); }
+    }, 350);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (visible) start(); });
     hero.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;

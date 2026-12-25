@@ -1,15 +1,15 @@
 /* =========================================================
-   The Fight Framework Ã¢â‚¬â€ motion site (draft v1)
+   The Fight Framework — motion site
    Palette: Ink Black, Charcoal, Blood Orange, Championship Gold, Warm Off-White.
    Type: Barlow Condensed (headings), Inter (body), JetBrains Mono (labels).
    Mobile first. Content is visible without JavaScript.
    ========================================================= */
 
 /* ---------- Local fonts (work offline) ---------- */
-@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2"), url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.woff2") format("woff2"), url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"), url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Variable.woff2") format("woff2"), url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 100 800; font-style: normal; font-display: swap; }
 
 :root {
   --ink: #141416;
@@ -1073,3 +1073,189 @@ html:not(.js) .steps__list::before { content: ""; position: absolute; left: 19px
 .calc__pkg-intro { color: var(--muted-dark); font-size: .9375rem; line-height: 1.55; margin-bottom: 12px; }
 .calc__view--pkg .calc__row { border-color: rgba(201,162,74,.25); }
 .calc__view--pkg .calc__row dd, .calc__view--pkg .calc__row:first-child dd { color: var(--gold); }
+
+
+/* ---------- Offer tiers (Starter, Solo, Gym + Optional DFY Closing) ---------- */
+.offers-grid {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 980px) {
+  .offers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+}
+.offer-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  padding: 28px 24px 26px;
+  background: var(--paper);
+  border: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+@media (min-width: 720px) {
+  .offer-card { padding: 34px 30px 30px; }
+}
+.offer-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--line-light-2);
+}
+.offer-card--solo::before { background: var(--orange); }
+.offer-card--gym::before { background: var(--gold); }
+.offer-card--solo {
+  background: var(--paper-card);
+  border-color: rgba(228, 87, 46, .35);
+  box-shadow: 0 18px 42px rgba(20, 20, 22, .07);
+}
+.offer-card__kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--f-mono);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.offer-card--solo .offer-card__kicker { color: var(--orange-text); }
+.offer-card--gym .offer-card__kicker { color: #8A6B21; }
+.offer-card h3 {
+  font-size: clamp(1.65rem, 1.35rem + .9vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.offer-card__lead {
+  color: var(--muted);
+  font-size: .95rem;
+  margin-bottom: 20px;
+}
+.offer-card .ticks {
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-light);
+  font-size: .925rem;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.offer-card .ticks li + li { margin-top: 10px; }
+.offer-card__meta {
+  width: 100%;
+  margin-top: auto;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  border: 1px solid var(--line-light);
+  font-size: .84rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.offer-card--solo .offer-card__meta { background: var(--paper); }
+.offer-card .btn {
+  margin-top: 18px;
+  width: 100%;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+}
+.addon-banner {
+  margin-top: 20px;
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  background: linear-gradient(165deg, #232326, var(--ink));
+  color: var(--on-dark);
+  border: 1px solid var(--line-dark);
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+@media (min-width: 720px) {
+  .addon-banner { padding: 34px 38px; }
+}
+@media (min-width: 980px) {
+  .addon-banner {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px 40px;
+    align-items: center;
+  }
+}
+.addon-banner .addon__label { color: var(--gold); margin-bottom: 8px; }
+.addon-banner h3 {
+  font-size: clamp(1.65rem, 1.35rem + .9vw, 2.15rem);
+  color: var(--on-dark);
+  margin-bottom: 10px;
+}
+.addon-banner__copy p { color: var(--muted-dark); max-width: 44rem; }
+.addon-banner__side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-dark-2);
+}
+@media (min-width: 980px) {
+  .addon-banner__side {
+    padding-top: 0;
+    padding-left: 32px;
+    border-top: 0;
+    border-left: 1px solid var(--line-dark-2);
+  }
+}
+.addon-banner .pilot-how { border-top: 0; padding-top: 0; margin-bottom: 0; }
+.addon-banner > * { min-width: 0; }
+.addon-banner .btn--outline {
+  color: var(--on-dark);
+  border-color: rgba(245, 241, 234, .42);
+  align-self: flex-start;
+  white-space: normal;
+  text-align: center;
+}
+.addon-banner .btn--outline:hover { background: var(--on-dark); color: var(--ink); }
+.offers-note {
+  margin-top: 20px;
+  text-align: center;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+/* ---------- 404 Error Page ---------- */
+.error-page {
+  padding: calc(var(--header-h) + 72px) 0 96px;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+.error-page__inner { max-width: 38rem; }
+.error-page__code {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: .82rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+.error-page h1 {
+  font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.6rem);
+  margin-bottom: 16px;
+}
+.error-page p {
+  color: var(--muted-dark);
+  margin-bottom: 28px;
+}
+.error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
