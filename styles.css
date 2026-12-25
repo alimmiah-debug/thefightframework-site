@@ -1296,3 +1296,10 @@ html:not(.js) .steps__list::before { content: ""; position: absolute; left: 19px
 }
 .footer__links .footer-cookie-btn:hover { color: var(--orange); }
 @media print { .cookie-banner { display: none !important; } }
+
+/* SEO update (25 Dec 2026): home hero subheading and gym links */
+.hero__sub { margin-top: 22px; font-family: var(--f-head); font-weight: 600; font-size: clamp(1.5rem, 1.05rem + 1.5vw, 2.25rem); line-height: 1.12; color: var(--on-dark); max-width: 36rem; }
+.hero__sub + .hero__lead { margin-top: 16px; }
+#gyms .card h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+#gyms .card h3 a:hover { color: var(--orange-text, #B13F1B); }
+.gyms-more { margin-top: 28px; max-width: 46rem; }
