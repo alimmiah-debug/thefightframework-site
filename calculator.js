@@ -4,7 +4,7 @@
   var form = document.getElementById('calc-form');
   if (!form) return;
   var ids = { missed: 'calc-missed', join: 'calc-join', price: 'calc-price', weekly: 'calc-weekly' };
-  var names = { missed: 'missed calls or enquiries a month', join: 'percentage who would normally join', price: 'price per session', weekly: 'sessions per client per week' };
+  var names = { missed: 'missed calls or enquiries a month', join: 'percentage who would normally become clients', price: 'price per session', weekly: 'sessions per client per week' };
   var el = {};
   for (var k in ids) el[k] = document.getElementById(ids[k]);
   var weeksInputs = form.ownerDocument.querySelectorAll('input[name="calc-weeks"]');
