@@ -320,6 +320,8 @@ html:not(.js) .menu-btn { display: none; }
 .hero__title { font-size: clamp(2.75rem, 1.4rem + 5.2vw, 5.375rem); line-height: .98; letter-spacing: .002em; color: var(--on-dark); }
 .hero__title .line { display: block; font-style: normal; }
 .hero__title .line--accent { color: var(--orange); }
+/* Keep each home H1 line intact in the two-column hero (about 1000-1279px), where the column is narrower than the line. */
+@media (min-width: 1000px) { .hero__title .line { white-space: nowrap; } }
 .hero__lead { margin-top: 28px; font-size: 1.125rem; line-height: 1.65; color: #D9D3CA; max-width: 34rem; }
 @media (min-width: 760px) { .hero__lead { font-size: 1.25rem; } }
 .hero__ctas { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
