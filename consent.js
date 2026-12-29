@@ -119,7 +119,7 @@
       '<div class="cookie-banner__inner">' +
         '<div class="cookie-banner__copy">' +
           '<p class="cookie-banner__title" id="cookie-banner-title">Cookies on The Fight Framework</p>' +
-          '<p class="cookie-banner__text" id="cookie-banner-text">We\'d like to use analytics cookies (Google Analytics) to understand how the site is used. We\'ll only use them if you say yes. You can change your choice at any time in Cookie settings. <a href="' + POLICY_HREF + '">Read our Cookie Policy</a></p>' +
+          '<p class="cookie-banner__text" id="cookie-banner-text"><span class="cookie-banner__long">We\'d like to use analytics cookies (Google Analytics) to understand how the site is used. We\'ll only use them if you say yes. You can change your choice at any time in Cookie settings.</span> <span class="cookie-banner__short">Analytics cookies? Only if you accept.</span> <a href="' + POLICY_HREF + '">Cookie Policy</a></p>' +
         '</div>' +
         '<div class="cookie-banner__actions">' +
           '<button type="button" class="cookie-banner__btn" data-cookie-accept>Accept</button>' +

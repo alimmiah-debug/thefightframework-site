@@ -1302,3 +1302,81 @@ html:not(.js) .steps__list::before { content: ""; position: absolute; left: 19px
 /* SEO update (25 Dec 2026): home hero subheading and coach page links */
 .hero__sub { margin-top: 22px; font-family: var(--f-head); font-weight: 600; font-size: clamp(1.5rem, 1.05rem + 1.5vw, 2.25rem); line-height: 1.12; color: var(--on-dark); max-width: 36rem; }
 .hero__sub + .hero__lead { margin-top: 16px; }
+
+/* =========================================================
+   HOME V2 (29 Dec 2026): slim cookie bar, hero photo, coach photo, tighter mobile spacing
+   ========================================================= */
+
+/* ---------- Slim cookie bar ---------- */
+.cookie-banner {
+  left: 0; right: 0; bottom: 0; max-width: none; margin: 0;
+  border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0;
+  border-top: 1px solid rgba(245, 241, 234, .18);
+  box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, .7);
+  font-size: .8125rem; line-height: 1.35;
+}
+.cookie-banner__inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 10px;
+}
+.cookie-banner__copy { flex: 1 1 auto; min-width: 0; }
+.cookie-banner__title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.cookie-banner__long { display: none; }
+.cookie-banner__text a { white-space: nowrap; }
+.cookie-banner__actions { flex: 0 0 auto; display: flex; gap: 8px; }
+.cookie-banner__btn { min-height: 44px; min-width: 76px; padding: 8px 12px; border-radius: 10px; font-size: .875rem; }
+@media (min-width: 760px) {
+  .cookie-banner { left: 0; right: 0; bottom: 0; width: auto; font-size: .9375rem; }
+  .cookie-banner__inner { padding: 10px 24px; gap: 24px; justify-content: center; }
+  .cookie-banner__copy { flex: 0 1 auto; }
+  .cookie-banner__btn { min-width: 120px; padding: 8px 20px; font-size: .9375rem; }
+}
+
+/* ---------- Hero photo of Alim (below the hero facts, so the CTA stays put) ---------- */
+.hero__coach { margin: 28px 0 0; display: flex; align-items: center; gap: 16px; }
+.hero__coach picture { display: block; flex: 0 0 auto; }
+.hero__coach img {
+  display: block; width: 132px; height: 165px; object-fit: cover; object-position: 50% 20%;
+  border-radius: 16px; border: 1px solid rgba(245, 241, 234, .18);
+  background: #232326;
+}
+.hero__coach figcaption { font-family: var(--f-head); font-weight: 600; font-size: 1.25rem; letter-spacing: .01em; color: var(--on-dark); }
+@media (min-width: 760px) {
+  .hero__coach img { width: 160px; height: 200px; }
+  .hero__coach figcaption { font-size: 1.5rem; }
+}
+
+/* ---------- Coach photo in place of the "AM" circle ---------- */
+picture.avatar { padding: 0; overflow: hidden; background: #232326; }
+picture.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border-radius: 50%; }
+.about-sec .about-card { margin-top: 0; }
+
+/* ---------- Hidden future proof block stays hidden ---------- */
+.audit-score[hidden] { display: none !important; }
+
+/* ---------- Tighter spacing on phones ---------- */
+@media (max-width: 759px) {
+  main .section { padding: 60px 0; }
+  main .sec-head { margin-bottom: 32px; }
+  .hero { padding-bottom: 60px; }
+}
+
+/* ---------- My own Free Coach Audit score (approved 29 Dec 2026) ---------- */
+.audit-score__card {
+  display: grid; gap: 28px; padding: 26px; border-radius: var(--r-lg);
+  background: var(--ink); color: var(--on-dark); border: 1px solid var(--line-dark);
+}
+@media (min-width: 760px) { .audit-score__card { padding: 40px; } }
+@media (min-width: 1000px) { .audit-score__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; } }
+.audit-score .eyebrow { color: var(--orange); }
+.audit-score h2 { color: var(--on-dark); font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.02; margin-top: 12px; }
+.audit-score__total { display: flex; align-items: baseline; gap: 8px; margin-top: 20px; font-family: var(--f-head); font-weight: 700; line-height: .95; }
+.audit-score__total span { font-size: 4.5rem; color: var(--orange); }
+.audit-score__total small { font-size: 1.75rem; color: var(--muted-dark); }
+.audit-score__text { margin-top: 16px; font-size: 1.0625rem; line-height: 1.65; color: #D9D3CA; max-width: 34rem; }
+@media (min-width: 760px) { .audit-score__text { font-size: 1.1875rem; } }
+.audit-score__list li { min-height: 50px; padding: 10px 16px; }
